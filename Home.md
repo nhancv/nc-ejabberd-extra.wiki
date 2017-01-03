@@ -66,3 +66,30 @@ XML = fxml:element_to_binary(El),
 
 Result:
 > Sender <<"test1@nhancv.com/Gajim">> Receiver <<"test@nhancv.com">> XML <<"<message xml:lang='en' to='test@nhancv.com' type='chat' id='481' xmlns='jabber:client'><body>asdfasdfasdfasd</body><thread>ofcoZzGgcoXAGVyaUKLvjoMeHPGxcvDl</thread></message>">> Body <<"asdfasdfasdfasd">>
+
+
+***
+
+## Parse anything to string:
+```
+R= io_lib:format("~p",[yourtermhere]),
+lists:flatten(R)
+```
+
+Example:
+
+Parse binary string to string:
+```
+Input = <<"test@nhancv.com">>
+
+parsing(Input)
+Result: test@nhancv.com
+```
+
+Define func:
+```
+parse_string(Input) ->
+    R = lists:flatten(io_lib:format("~p",[Input])),
+    string:substr(R,4,string:len(R)-6).
+```
+
